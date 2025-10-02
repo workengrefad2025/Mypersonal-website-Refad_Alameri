@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact</title>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- مكتبة EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+  <header class="container nav">
+    <h1 class="logo">MyPortfolio</h1>
+    <a href="index.html" class="back-link">← Back</a>
+  </header>
+
+  <main class="section container">
+    <h2 class="section-title">Contact Me</h2>
+    <form id="contact-form">
+      <input type="text" name="from_name" placeholder="Your Name" required>
+      <input type="email" name="reply_to" placeholder="Your Email" required>
+      <input type="text" name="subject" placeholder="Subject" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+    <p class="note">Messages will be sent using EmailJS.</p>
+  </main>
+
+  <script>
+    // Initialize EmailJS
+    (function() {
+      emailjs.init("F8aVCID7aCihBxxTN"); // ✅ Public Key
+    })();
+
+    // Handle form submit - ensure it's added ONCE
+    const contactForm = document.getElementById("contact-form");
+
+    contactForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      emailjs.sendForm("service_oikskrs", "template_lz4d6nb", contactForm)
+        .then(function() {
+          alert("✅ Your message has been sent successfully!");
+          contactForm.reset();
+        })
+        .catch(function(error) {
+          console.error("❌ FAILED...", error);
+          alert("❌ Failed to send message. Please try again.");
+        });
+    });
+   
+  </script>
+
+ 
+
+
+
+
+</body>
+</html>

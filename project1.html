@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project 1 - Portfolio</title>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* same layout / sizing as project2 (single-screen) */
+    body, html {
+      height: 100%;
+      margin: 0;
+      background: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px;
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      font-size: 1rem;
+      margin: 0;
+      color: #00bcd4;
+      font-weight: 700;
+    }
+
+    .back-link {
+      color: #00bcd4;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #00bcd4;
+    }
+
+    .project-image {
+      max-height: 30vh;
+      max-width: 80%;
+      border-radius: 12px;
+      margin: 12px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      object-fit: cover;
+    }
+
+    .project-description {
+      font-size: 0.98rem;
+      line-height: 1.45;
+      max-width: 640px;
+      margin: 8px auto;
+      color: #dcdcdc;
+    }
+
+    .project-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      background: #00bcd4;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.18s ease, background 0.18s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #00bcd4;
+    }
+
+    footer {
+      text-align: center;
+      padding: 8px;
+      font-size: 0.8rem;
+      background: #000;
+      color: #aaa;
+      flex-shrink: 0;
+    }
+
+    /* small screens tweak so it still fits on short viewports */
+    @media (max-height: 640px) {
+      .project-image { max-height: 24vh; }
+      .section-title { font-size: 1.1rem; }
+      .project-description { font-size: 0.92rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="container nav">
+    <h1 class="logo">Project 1</h1>
+    <a href="../index.html" class="back-link">← Back</a>
+  </header>
+
+  <!-- MAIN (single-screen) -->
+  <main>
+    <h2 class="section-title">Project 1 — Personal Website</h2>
+
+    <!-- replace project1.png with your screenshot path -->
+    <img src="project1.png" alt="Project 1 Screenshot" class="project-image">
+
+    <p class="project-description">
+      This project is a <strong>personal portfolio website</strong> built to showcase skills,
+      projects and services. It focuses on <strong>performance</strong>, 
+      <strong>accessibility</strong> and a <strong>modern responsive UI</strong>.
+      <br>
+      Technologies used: <span class="accent">HTML, CSS, JavaScript</span>.
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="project-actions">
+      <a href="https://refad-alameri.vercel.app/" target="_blank" class="btn" aria-label="Open live demo">
+        <i class="fas fa-external-link-alt"></i> View Live Project
+      </a>
+      <a href="" target="_blank" class="btn" aria-label="Open source code">
+        <i class="fab fa-github"></i> View Source Code
+      </a>
+    </div>
+  </main>
+      <!-- ===== FOOTER ===== -->
+      <footer style="background:black;padding:20px;text-align:center;">
+        <p style="color:#ddd;margin-bottom:10px;">
+          Designed by <span style="color:#00bcd4;font-weight:bold;">Eng. Refad Alameri</span>
+        </p>
+        <div style="display:flex;justify-content:center;gap:15px;margin:10px 0;">
+          <a href="https://www.facebook.com/share/19haPVZn6Y/" target="_blank" style="color:#fff;font-size:1.5rem;transition:0.3s;"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/60177738987" target="_blank" style="color:#fff;font-size:1.5rem;transition:0.3s;"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.linkedin.com/in/refad-saeed-31467b378" target="_blank" style="color:#fff;font-size:1.5rem;transition:0.3s;"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/workengrefad2025" target="_blank" style="color:#fff;font-size:1.5rem;transition:0.3s;"><i class="fab fa-github"></i></a>
+        </div>
+        <p style="color:#ddd;">© 2025 REFAD ALAMERI. All rights reserved.</p>
+      </footer>
+  
+  </footer>
+</body>
+</html>

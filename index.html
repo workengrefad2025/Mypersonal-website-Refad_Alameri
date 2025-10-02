@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Professional Portfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="data:,">
+
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <nav class="container nav">
+      <h1 class="logo">ALAMERI</h1>
+
+      <!-- قائمة الروابط -->
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- زر ☰ -->
+      <button class="nav-toggle" aria-label="toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero section hidden">
+    <div class="hero-inner container">
+      <div class="hero-left">
+        <h2>Hello, I'm <span class="accent">Refad Saeed</span></h2>
+        <p class="lead">Web Developer & Engineer — building professional, 
+          fast and accessible websites.</p>
+        <a href="#portfolio" class="btn">View My Work</a>
+      </div>
+      <div class="hero-right">
+                
+            <div class="profile-wrap">
+              <div class="orbit orbit-top"></div>
+              <div class="orbit orbit-bottom"></div>
+              <img src="myphoto.png" alt="My Photo" class="profile-pic" />
+           </div>
+      </div>
+    </div>
+
+    <!-- ===== SOCIAL MEDIA ICONS ===== -->
+    <div class="social-bar">
+      <a href="https://www.facebook.com/share/19haPVZn6Y/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://wa.me/60177738987" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://github.com/workengrefad2025" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/refad-saeed-31467b378" target="_blank"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section container hidden">
+    <h2 class="section-title">About Me</h2>
+    <p>I’m a passionate developer specializing in creating modern, responsive, and user-friendly websites using HTML, CSS, and JavaScript.
+      <br>
+      I focus on performance, accessibility (WCAG), and clean maintainable code.</p>
+      <a href="https://1drv.ms/b/c/afa5a5c1d6e9f262/EZFKcIzl9pVBqUuh6qD2yKcBDflE6pu0NO2cucqLmGXWGA?e=twoJdx" class="btn">View My CV</a>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services" class="section dark hidden">
+    <div class="container">
+      <h2 class="section-title">Services</h2>
+      <div class="grid services-grid">
+        <a href="service-request.html?service=Web%20Design" class="card service-card hidden" data-service="Web Design">
+          <div class="card-icon">🌐</div>
+          <h3>Web Design</h3>
+          <p>Modern, responsive UI/UX focused designs.</p>
+        </a>
+        <a href="service-request.html?service=Frontend%20Development" class="card service-card hidden" data-service="Frontend Development">
+          <div class="card-icon">💻</div>
+          <h3>Frontend Development</h3>
+          <p>HTML, CSS, JavaScript — pixel-perfect implementation.</p>
+        </a>
+        <a href="service-request.html?service=Responsive%20Websites" class="card service-card hidden" data-service="Responsive Websites">
+          <div class="card-icon">📱</div>
+          <h3>Responsive Websites</h3>
+          <p>Layouts that work on any device and screen size.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section id="portfolio" class="section container hidden">
+    <h2 class="section-title">My Projects</h2>
+    <div class="grid portfolio-grid">
+      <article class="project-card hidden">
+        <a href="project1.html" class="project-link">
+          <img src="project1.png" alt="Project 1">
+          <h3>Project 1</h3>
+        </a>
+      </article>
+      <article class="project-card hidden">
+        <a href="project2.html" class="project-link">
+          <img src="project2.png" alt="Project 2">
+          <h3>Project 2</h3>
+        </a>
+      </article>
+    </div>
+  </section>
+
+      <!-- ===== CONTACT ===== -->
+        <section id="contact" class="section dark hidden">
+          <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+              <form id="contact-form">
+                <!-- اسم المرسل -->
+                <input type="text" name="from_name" placeholder="Your Name" required>
+                <!-- ايميل المرسل -->
+                <input type="email" name="reply_to" placeholder="Your Email" required>
+                <!-- موضوع الرسالة -->
+                <input type="text" name="subject" placeholder="Subject" required>
+                <!-- محتوى الرسالة -->
+                <textarea name="message" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn">Send Message</button>
+              </form>
+            <p class="note">Messages will be sent using EmailJS.</p>
+          </div>
+        </section>
+
+        <!-- EmailJS مكتبة -->
+        <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+        <script>
+          (function() {
+            // ✅ المفتاح العام تبعك
+            emailjs.init("F8aVCID7aCihBxxTN");
+          })();
+
+          // إرسال البيانات من الفورم
+          document.getElementById("contact-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            emailjs.sendForm("service_oikskrs", "template_lz4d6nb", this)
+              .then(function() {
+                alert("✅ Your message has been sent successfully!");
+                document.getElementById("contact-form").reset();
+              }, function(error) {
+                alert("❌ Failed to send message. Please try again.");
+                console.error("EmailJS Error:", error);
+              });
+          });
+        </script>
+        <!-- ===== FOOTER ===== -->
+        <footer style="background:black;padding:20px;text-align:center;">
+        <p style="color:#ddd;margin-bottom:10px;">
+          Designed by <span style="color:#00bcd4;font-weight:bold;">Eng. Refad Alameri</span>
+        </p>
+        <div style="display:flex;justify-content:center;gap:15px;margin:10px 0;">
+          <a href="https://www.facebook.com/share/19haPVZn6Y/" target="_blank" style="color:#fff;font-size:1.5rem;transition:0.3s;"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/60177738987" target="_blank" style="color:#fff;font-size:1.5rem;transition:0.3s;"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.linkedin.com/in/refad-saeed-31467b378" target="_blank" style="color:#fff;font-size:1.5rem;transition:0.3s;"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/workengrefad2025" target="_blank" style="color:#fff;font-size:1.5rem;transition:0.3s;"><i class="fab fa-github"></i></a>
+        </div>
+        <p style="color:#ddd;">© 2025 REFAD ALAMERI. All rights reserved.</p>
+      </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
